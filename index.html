@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhanam</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #222;
+      color: #fff;
+    }
+    header {
+      background: #333;
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+    nav {
+      margin-top: 1rem;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1em;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #33a1fd;
+    }
+    section {
+      padding: 2rem 10vw;
+      border-bottom: 1px solid #444;
+    }
+    .portfolio-grid {
+      display: flex;
+      gap: 1.5em;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .portfolio-item {
+      background: #333;
+      padding: 1em;
+      border-radius: 0.5em;
+      transition: transform 0.3s;
+      width: 230px;
+    }
+    .portfolio-item:hover {
+      transform: scale(1.05);
+      background: #385C80;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.6em;
+      border: none;
+      border-radius: 0.3em;
+      margin-bottom: 0.5em;
+      background: #444;
+      color: #fff;
+    }
+    .contact-form button {
+      padding: 0.8em 2em;
+      border: none;
+      border-radius: 0.3em;
+      background: #33a1fd;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .contact-form button:hover {
+      background: #fff;
+      color: #222;
+    }
+    @media (max-width: 700px) {
+      section {
+        padding: 1.2rem 3vw;
+      }
+      .portfolio-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dhanam</h1>
+    <p>Web Developer, Designer & Creator</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! My name is Dhanam. I am passionate about building modern, beautiful and responsive websites. With a knack for creativity and detail, I deliver digital solutions that blend design and functionality.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>React, Node.js</li>
+      <li>Responsive Design</li>
+      <li>UI/UX Prototyping</li>
+    </ul>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <h3>Project One</h3>
+        <p>Website for local business with e-commerce integration.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Project Two</h3>
+        <p>Personal blog built with React and Markdown support.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Project Three</h3>
+        <p>Portfolio site with adaptive layouts and dynamic content.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form" id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="3" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="formStatus"></p>
+  </section>
+
+  <script>
+    // Smooth scrolling for navigation
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const section = document.querySelector(this.getAttribute('href'));
+        section.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    // Simple contact form feedback (Doesn't send emails without backend)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('formStatus').textContent = "Thank you for reaching out!";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
